@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="EmployeeOnboardingView">
+    <Title>Employee Onboarding Form</Title>
+    <FormContainer id="formContainerPersonal">
+      <Label id="labelName" text="Name" tooltip="Employee's Full Name"/>
+      <InputField id="inputFieldName" value="{/EmployeeOnboarding/Name}" />
+      <Label id="labelEmail" text="Email" tooltip="Employee's Email Address"/>
+      <InputField id="inputFieldEmail" value="{/EmployeeOnboarding/Email}" />
+      <Label id="labelPhone" text="Phone" tooltip="Employee's Phone Number"/>
+      <InputField id="inputFieldPhone" value="{/EmployeeOnboarding/Phone}" />
+      <Label id="labelAddress" text="Address" tooltip="Employee's Address"/>
+      <InputField id="inputFieldAddress" value="{/EmployeeOnboarding/Address}" />
+    </FormContainer>
+    <FormContainer id="formContainerJobDetails">
+      <Label id="labelDepartment" text="Department" tooltip="Employee's Department"/>
+      <InputField id="inputFieldDepartment" value="{/EmployeeOnboarding/Department}" />
+      <Label id="labelPosition" text="Position" tooltip="Employee's Position"/>
+      <InputField id="inputFieldPosition" value="{/EmployeeOnboarding/Position}" />
+      <Label id="labelStartDate" text="Start Date" tooltip="Employee's Start Date"/>
+      <InputField id="inputFieldStartDate" value="{/EmployeeOnboarding/StartDate}" />
+      <Label id="labelSalary" text="Salary" tooltip="Employee's Salary"/>
+      <InputField id="inputFieldSalary" value="{/EmployeeOnboarding/Salary}" />
+    </FormContainer>
+    <FormContainer id="formContainerEmergencyContact">
+      <!--  Add Emergency Contact fields similar to personal information section -->
+      <Label id="labelEmergencyContactName" text="Emergency Contact Name" tooltip="Emergency Contact's Name"/>
+      <InputField id="inputFieldEmergencyContactName" value="{/EmployeeOnboarding/EmergencyContactName}" />
+      <Label id="labelEmergencyContactPhone" text="Emergency Contact Phone" tooltip="Emergency Contact's Phone Number"/>
+      <InputField id="inputFieldEmergencyContactPhone" value="{/EmployeeOnboarding/EmergencyContactPhone}" />
+
+    </FormContainer>
+    <FormContainer id="formContainerDocuments">
+      <Label id="labelIDDocument" text="ID Document" tooltip="Upload Employee's ID Document"/>
+      <!--  WebDynpro doesn't directly support file upload.  This would require custom implementation. -->
+      <TextView id="textViewIDDocument" text="ID Document Uploaded: {/EmployeeOnboarding/IDDocumentUploaded}" />
+      <Label id="labelContractDocument" text="Contract Document" tooltip="Upload Employee's Contract Document"/>
+      <!--  WebDynpro doesn't directly support file upload.  This would require custom implementation. -->
+      <TextView id="textViewContractDocument" text="Contract Document Uploaded: {/EmployeeOnboarding/ContractDocumentUploaded}" />
+    </FormContainer>
+    <Button id="buttonSubmit" text="Submit" tooltip="Submit the Onboarding Form"/>
+    <MessageArea id="messageArea"/>
+  </View>
+  <Controller name="EmployeeOnboardingViewController">
+    <method name="onInit">
+      <!-- Initialization logic -->
+    </method>
+    <method name="onSubmit">
+      <!-- Submit form data -->
+      <![CDATA[
+        //Data Binding to Context Node
+        wdContext.nodeEmployeeOnboarding().bind(wdContext.currentEmployeeOnboarding());
+        //Data Validation
+        if(wdContext.nodeEmployeeOnboarding().currentEmployeeOnboarding().getName() == null){
+          wdComponentAPI.getMessageManager().reportSuccess("Please enter your name!");
+          return;
+        }
+        // ... more validation and submission logic ...
+      ]]>
+    </method>
+  </Controller>
+</WebDynpro>
